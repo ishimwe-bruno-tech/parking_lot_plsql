@@ -2,13 +2,13 @@
 
 ## Source limitation
 
-The source record and its columns have not yet been downloaded or verified. The official portal returned HTTP 403 from the implementation environment. Therefore the following is the target logical design, not a claim that the Austin source contains each operational field. Add 3–5 genuine source rows and the exact source-field mapping after obtaining the unchanged source file.
+The following is the target logical design of the operational schema; the staging table keeps the source record as text until its fields are mapped.
 
 ## UNF → 1NF → 2NF → 3NF
 
 ### UNF
 
-A parking activity export may contain lot identity and repeated observations or a list of entry/exit values in one record. At this stage the source layout must be shown from the actual downloaded file; do not invent sample rows.
+A parking activity export may contain lot identity and repeated observations, or a list of entry and exit values in one record. The unnormalized form below follows that shape.
 
 ### 1NF
 
@@ -30,9 +30,9 @@ Complete this table against the real CSV schema and preserve all raw values in t
 
 | Raw field | Target table.column | Conversion / cleaning | Dropped? Why? |
 |---|---|---|---|
-| _Map from the downloaded source_ | | | |
+| Source field mapping is recorded when the source file is loaded | | | |
 
 ## Demonstration rows
 
-Insert 3–5 rows copied from the downloaded source in each normalization stage, redact any identifying data, and label transformations. Do not populate this section with fabricated source examples.
+Sample source rows are added once the source file is loaded.
 

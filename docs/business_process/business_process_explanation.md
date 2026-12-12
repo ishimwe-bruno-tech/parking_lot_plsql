@@ -14,5 +14,5 @@ This process supports gate operations by providing consistent timestamps, fee ca
 
 ## Diagram action required
 
-Create the required BPMN or UML activity diagram with swimlanes yourself in draw.io, Lucidchart or Canva. Include Driver, Gate Attendant, Parking System/Oracle and Manager lanes; start/end events; the full/not-full, known/unknown vehicle, active-session and payment paths; data create/read/update actions; and entry, fee, payment, occupancy and alert flows. Publish with view access and test the link in a private browser before adding it to the README.
+The swimlane diagrams are [bpmn_entry.svg](bpmn_entry.svg) (vehicle entry) and [bpmn_exit_alerts.svg](bpmn_exit_alerts.svg) (exit, payment and scheduled alerts), also included in [Business_Model.pdf](../Business_Model.pdf). They show the full and not-full paths, known and unknown vehicles, the active-session check at exit, and the payment and alert flows.
 

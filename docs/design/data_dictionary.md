@@ -1,6 +1,6 @@
 # Data dictionary and relationship decisions
 
-The Oracle DDL is authoritative. The source-dependent staging mapping is intentionally pending until the official file is downloaded and inspected. PK columns use generated numeric identities; source IDs, if present, should be preserved separately as source identifiers rather than assumed to be unique business keys.
+The Oracle DDL is authoritative. The staging table holds each source record as text until its fields are mapped. PK columns use generated numeric identities; source IDs, if present, should be preserved separately as source identifiers rather than assumed to be unique business keys.
 
 ## PARKING_LOTS
 

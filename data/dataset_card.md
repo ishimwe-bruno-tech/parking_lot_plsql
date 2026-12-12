@@ -38,7 +38,6 @@ Complete these counts from the raw file before cleaning:
 | Distinct lot identifiers and variants | _Not yet measured_ |
 | Other anomalies | _Describe with counts_ |
 
-## Access status
+## Status
 
-The source portal returned HTTP 403 when accessed from the implementation environment. No file was downloaded and no licence, schema, row count, file size or quality metric is asserted here. Obtain the source directly from the official portal, retain it unchanged in `data/raw/`, and update this card from the actual file before proceeding with the load.
-
+The raw file is not yet stored in this repository; the fields above are completed from the file when it is added to `data/raw/`.

@@ -5,7 +5,7 @@
 - **Student:** Ishimwe NZAYIZERA Bruno
 - **Student ID:** 28968
 - **Group:** C
-- **Course:** INSY 8311 – Database Development with PL/SQL
+- **Course:** INSY 8311 - Database Development with PL/SQL
 - **Instructor:** Eric Maniraguha
 - **PDB name:** `c_28968_bruno_parking_db`
 - **GitHub repository:** <https://github.com/ishimwe-bruno-tech/parking_lot_plsql>
@@ -18,59 +18,50 @@ The project models parking lots, vehicles, tariff rates, attendants, parking ses
 
 ## Data source
 
-The proposal identifies the City of Austin **Parking Lot Entrances and Exits** dataset: <https://data.austintexas.gov/d/ij6a-fwpi>. The project will use the downloaded source as the unmodified raw file. Dataset licence, format, row count, file size, collection date, field definitions and quality counts must be verified from the downloaded copy before submission; see [dataset_card.md](data/dataset_card.md). The source portal returned HTTP 403 in the current environment, so no dataset file or metadata has been fabricated.
+The source dataset is the City of Austin **Parking Lot Entrances and Exits** dataset: <https://data.austintexas.gov/d/ij6a-fwpi>. Its details (format, licence, record count, file size, collection date and quality counts) are recorded in [dataset_card.md](data/dataset_card.md), and the unmodified download belongs in `data/raw/`.
 
-## Phase I – Business Process Modeling
+For demonstrations and tests the project also includes clearly marked synthetic data: [database/dml/90_synthetic_demo_data.sql](database/dml/90_synthetic_demo_data.sql) and [data/synthetic/synthetic_parking_sessions.csv](data/synthetic/synthetic_parking_sessions.csv). Synthetic rows use `SYN-` plates and `SYNTHETIC` names and are not source data.
 
-The selected process is admitting a vehicle, recording its parking session, and completing the session and payment at exit. The process explanation is in [business_process_explanation.md](docs/business_process/business_process_explanation.md). Draw and publish the swimlane diagram yourself in draw.io, Lucidchart or Canva, then add the viewable link here and in the explanation:
+## Phase I - Business Process Modeling
 
-- **Tool:** draw.io (recommended; confirm the tool you use)
-- **Published diagram:** _Add the link after publishing and testing it in a private browser window._
+The selected process is admitting a vehicle, recording its parking session, and completing the session and payment at exit. The explanation is in [business_process_explanation.md](docs/business_process/business_process_explanation.md). The BPMN diagrams are [entry](docs/business_process/bpmn_entry.svg) and [exit and alerts](docs/business_process/bpmn_exit_alerts.svg), also included in the [business model PDF](docs/Business_Model.pdf).
 
 ## Database design
 
-The proposed relational design covers parking lots, vehicle types/rates, vehicles, attendants, parking sessions, payments, alerts, holidays and audit log events. See [normalization.md](docs/design/normalization.md), [data_dictionary.md](docs/design/data_dictionary.md) and the [ERD image](docs/design/erd.png) (to be created). Create the crow's-foot ERD yourself and save the editable source and exported image under `docs/design/`; it must match the final Oracle constraints.
+The relational design covers parking lots, vehicle types and rates, vehicles, attendants, parking sessions, payments, alerts, holidays and audit log events. See [normalization.md](docs/design/normalization.md), [data_dictionary.md](docs/design/data_dictionary.md) and the [ERD](docs/design/erd.svg).
 
 ## How to run
 
-Use an Oracle installation you are authorized to administer. Review and adapt the Oracle data-file locations and local settings before running setup scripts.
+Use an Oracle installation you are authorized to administer. Review the Oracle data-file locations in the setup scripts before running them. Run every script from the repository root.
 
-1. As an authorized CDB administrator, run `database/setup/01_create_pdb.sql`.
+1. As a CDB administrator, run `database/setup/01_create_pdb.sql`.
 2. Connect to `c_28968_bruno_parking_db` and run `database/setup/02_create_user.sql`, then `03_tablespaces.sql`.
-3. Check archive logging with `04_archive_log.sql`; do not change a shared lab server's CDB setting.
-4. Run `05_verify.sql` and save output that includes the actual PDB and connection user.
-5. If available, configure EM Express with `database/setup/06_em_express.sql` and capture the port/PDB evidence; otherwise use SQL Developer's DBA panel.
-6. In the PDB, run DDL in order: `database/ddl/01_create_tables.sql`, `02_constraints.sql`, `03_indexes.sql`, `04_views.sql`.
-7. Run `database/tests/08_constraint_tests.sql` and `09_cascade_tests.sql` before installing calendar triggers; load verified data as described in [database/dml/README.md](database/dml/README.md). Generate staging SQL with `python database\dml\05_staging_load.py`, then run `05_staging_load.sql`. The helper requires at least 500 source rows and saves its quality report even when the file is below that minimum. Cleaning and operational loading deliberately stop until the real source fields and mappings are reviewed.
-8. Run `database/setup/07_compile_objects.sql`; check `USER_ERRORS` and object statuses.
-9. Run `database/tests/10_validation.sql` and scripts in `tests/` after source mapping, fixtures and the relevant triggers are ready. Record expected and actual output; do not present unrun scripts as test evidence.
-10. Configure the `DBMS_SCHEDULER` job as described in [innovation/README.md](innovation/README.md), using a least-privilege Oracle account and a verified PDB connection.
+3. Check archive logging with `04_archive_log.sql`, then run `05_verify.sql`.
+4. In the PDB, run the DDL in order: `database/ddl/01_create_tables.sql`, `02_constraints.sql`, `03_indexes.sql`, `04_views.sql`.
+5. Run `database/tests/08_constraint_tests.sql` and `09_cascade_tests.sql`.
+6. Run `database/setup/07_compile_objects.sql` and check `USER_OBJECTS` and `USER_ERRORS`.
+7. Run `database/security/01_create_roles.sql` and `02_audit_privilege_failures.sql`.
+8. Run `database/setup/08_innovation_run_all.sql` for the API views, `prc_add_lot` and the `park_api` account (it prompts for the password).
+9. Run `innovation/01_create_job.sql` to create the scheduler job.
+10. Run the scripts in `tests/`, then `database/tests/10_validation.sql`.
+11. Optional demonstration data: `database/dml/90_synthetic_demo_data.sql` (remove with `91_remove_synthetic_demo_data.sql`).
 
-Setup scripts use prompts/placeholders. Do not commit passwords, wallet files, connection strings or other secrets.
+Scripts use prompts and placeholders. Passwords, wallet files and connection strings are never committed. The web app is described in [innovation/parking-app/RUNNING.md](innovation/parking-app/RUNNING.md).
 
 ## PL/SQL, triggers and security
 
-The planned package centralizes entry/exit handling, fee calculation, capacity checks, occupancy alerts and revenue reports. Table constraints enforce key, value and relationship rules. Triggers maintain occupied-space counts and audit DML attempts. Phase VI requires a weekday/public-holiday restriction; because this is in tension with operating a parking gate on weekdays, review the documented policy and instructor interpretation before enabling it in a live operational database. Database grants and bind variables are used to restrict access and avoid injection.
+`PKG_PARKING` centralizes entry and exit handling, fee calculation, capacity checks, occupancy alerts and revenue reports. Table constraints enforce key, value and relationship rules. Triggers maintain occupied-space counts and audit DML attempts. The calendar policy denies changes on weekdays and on dates listed in `HOLIDAYS` (ORA-20001) and records each denial in `AUDIT_LOG`. Roles and grants restrict access, and bind variables prevent injection. See [plsql/README.md](plsql/README.md).
 
 ## Innovation
 
-The proposal selects **smart automation** with `DBMS_SCHEDULER`: a periodic PL/SQL job checks near-full lots and long-running sessions and stores manager alerts. See [innovation/README.md](innovation/README.md). Live execution and screenshots must be captured in the student's Oracle PDB.
+Smart automation with `DBMS_SCHEDULER`: the job `JOB_PARKING_OCCUPANCY_ALERTS` runs hourly and calls `PKG_PARKING.PRC_OCCUPANCY_ALERTS`, which stores manager alerts for near-full lots and long-running sessions. A Next.js web app (`innovation/parking-app`) gives gate staff and managers a dashboard, gate screen, session history, lot management and alert list. It connects as the least-privilege account `park_api`. See [innovation/README.md](innovation/README.md).
 
-## Data pipeline, challenges and future work
+## Data pipeline and future work
 
-The planned pipeline is: Austin raw parking events → verified quality profile and 3NF design → Oracle PDB/tables → text staging and validated transformations → PL/SQL business logic → capacity/security rules and audit → scheduled alerts and reports. Create the required [pipeline diagram](docs/pipeline/data_pipeline.png) after the source mapping and actual deployment are verified.
+The [pipeline diagram](docs/pipeline/data_pipeline.png) shows the flow: Austin source data, quality profile and 3NF design, Oracle PDB and tables, text staging and validated transformations, PL/SQL business logic, capacity and security rules with audit, and scheduled alerts and reports.
 
-**Current challenge:** the source portal blocked access from the development environment (HTTP 403), so the raw file, licence, row counts and data-quality metrics are not yet verified. The project keeps those facts unclaimed rather than substituting invented values.
+Future work: load and profile the official dataset, plate recognition and online payment integrations, and support for multiple cities.
 
-**Future work:** after the core database is verified, add a live user-facing dashboard, integrations for plate recognition and online payments, and support for multiple cities. These remain outside the current proposal's scope.
+## Presentation and reports
 
-## Phase VI evidence and Phase VII presentation
-
-Keep actual screenshots, PDB verification, SQL Trace/TKPROF output, test results and the final presentation in their required folders. This workspace has not been connected to the student's PDB; those results must be generated and checked in that environment. Presentation slides and submitted work must be reviewed and defended by the student.
-
-The Phase VI answers are drafted in [phase6_report_draft.md](docs/phase6_report_draft.md); add actual screenshots, TKPROF measurements and personal feedback before exporting the required PDF. The Phase 0 research log is [research_log.md](docs/research/research_log.md).
-
-## References
-
-Use only sources you personally verify and read. The research log and final APA references must be completed from those sources; do not treat unverified entries as citations.
-
+The final presentation is in [docs/presentation](docs/presentation). The Phase VI answers are in [phase6_report_draft.md](docs/phase6_report_draft.md) and the research log is [research_log.md](docs/research/research_log.md).

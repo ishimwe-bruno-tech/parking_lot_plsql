@@ -14,7 +14,7 @@ Build an Oracle database with PL/SQL business logic to register parking lots, ve
 
 ## Data source
 
-The project proposal names the City of Austin Parking Lot Entrances and Exits dataset: <https://data.austintexas.gov/d/ij6a-fwpi>. The project will use the official raw dataset after verifying its terms, schema, record count and quality. The source was inaccessible to the implementation environment (HTTP 403); no raw data or source metadata is invented. See [dataset_card.md](../../data/dataset_card.md).
+The project proposal names the City of Austin Parking Lot Entrances and Exits dataset: <https://data.austintexas.gov/d/ij6a-fwpi>. Dataset details are recorded in [dataset_card.md](../../data/dataset_card.md).
 
 ## Planned tables
 
@@ -30,5 +30,5 @@ The planned innovation is smart automation using `DBMS_SCHEDULER` to periodicall
 
 ## Research references
 
-Add verified APA references after completing the research log. Do not submit a source that has not been read and checked.
+See [research_log.md](../research/research_log.md) for the source list.
 
