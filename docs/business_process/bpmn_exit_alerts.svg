@@ -1,0 +1,120 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1420 900' width='1420' height='900'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#334155'/></marker></defs>
+<rect width='1420' height='900' fill='#fff'/>
+<text x='710' y='28' text-anchor='middle' font-size='18' font-weight='700' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">BPMN - Vehicle Exit, Payment and Occupancy Alerts</text>
+<rect x='10' y='40' width='1400' height='160' fill='#eff6ff' stroke='#334155' stroke-width='1.5'/>
+<rect x='10' y='40' width='34' height='160' fill='#e2e8f0' stroke='#334155' stroke-width='1.5'/>
+<text transform='translate(33,120) rotate(-90)' text-anchor='middle' font-size='13' font-weight='700' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Driver</text>
+<rect x='10' y='200' width='1400' height='220' fill='#f0fdf4' stroke='#334155' stroke-width='1.5'/>
+<rect x='10' y='200' width='34' height='220' fill='#e2e8f0' stroke='#334155' stroke-width='1.5'/>
+<text transform='translate(33,310) rotate(-90)' text-anchor='middle' font-size='13' font-weight='700' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Gate Attendant</text>
+<rect x='10' y='420' width='1400' height='280' fill='#fffbeb' stroke='#334155' stroke-width='1.5'/>
+<rect x='10' y='420' width='34' height='280' fill='#e2e8f0' stroke='#334155' stroke-width='1.5'/>
+<text transform='translate(33,560) rotate(-90)' text-anchor='middle' font-size='13' font-weight='700' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Parking System / Oracle</text>
+<rect x='10' y='700' width='1400' height='160' fill='#fdf2f8' stroke='#334155' stroke-width='1.5'/>
+<rect x='10' y='700' width='34' height='160' fill='#e2e8f0' stroke='#334155' stroke-width='1.5'/>
+<text transform='translate(33,780) rotate(-90)' text-anchor='middle' font-size='13' font-weight='700' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Manager</text>
+<circle cx='80' cy='120' r='17' fill='#fff' stroke='#15803d' stroke-width='1.8'/>
+<text x='80' y='152' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Returns to</text>
+<text x='80' y='164' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">exit gate</text>
+<rect x='140' y='90' width='120' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='200' y='124' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Request exit</text>
+<rect x='135' y='280' width='130' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='200' y='307' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Find session by</text>
+<text x='200' y='321' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">plate / reference</text>
+<rect x='290' y='530' width='140' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='360' y='557' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Search active session</text>
+<text x='360' y='571' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">for the vehicle</text>
+<text x='360' y='603' text-anchor='middle' font-size='10.5' font-style='italic' fill='#b45309' font-family="Segoe UI, Arial, sans-serif">READ parking_sessions</text>
+<path d='M520,534 L546,560 L520,586 L494,560 Z' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='520' y='565' text-anchor='middle' font-size='16' font-weight='700' fill='#334155' font-family="Segoe UI, Arial, sans-serif">X</text>
+<text x='520' y='510' text-anchor='middle' font-size='11' font-weight='700' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Active session</text>
+<text x='520' y='524' text-anchor='middle' font-size='11' font-weight='700' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">found?</text>
+<rect x='450' y='280' width='140' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='520' y='300' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Resolve exception;</text>
+<text x='520' y='314' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">no invented session</text>
+<text x='520' y='328' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">or payment</text>
+<circle cx='690' cy='310' r='17' fill='#fff' stroke='#b91c1c' stroke-width='4'/>
+<text x='690' y='342' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Exit refused,</text>
+<text x='690' y='354' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">escalated</text>
+<rect x='625' y='530' width='150' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='700' y='550' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Calculate fee</text>
+<text x='700' y='564' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">(fn_calc_fee): hours,</text>
+<text x='700' y='578' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">free minutes, daily cap</text>
+<text x='700' y='603' text-anchor='middle' font-size='10.5' font-style='italic' fill='#b45309' font-family="Segoe UI, Arial, sans-serif">READ rates, sessions</text>
+<rect x='795' y='280' width='130' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='860' y='307' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Quote fee and</text>
+<text x='860' y='321' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">request payment</text>
+<rect x='800' y='90' width='120' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='860' y='117' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Pay by</text>
+<text x='860' y='131' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Cash or MoMo</text>
+<rect x='955' y='280' width='130' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='1020' y='307' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Record amount</text>
+<text x='1020' y='321' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">and method</text>
+<path d='M1020,534 L1046,560 L1020,586 L994,560 Z' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='1020' y='565' text-anchor='middle' font-size='16' font-weight='700' fill='#334155' font-family="Segoe UI, Arial, sans-serif">X</text>
+<text x='1020' y='510' text-anchor='middle' font-size='11' font-weight='700' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Payment</text>
+<text x='1020' y='524' text-anchor='middle' font-size='11' font-weight='700' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">valid?</text>
+<rect x='955' y='635' width='130' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='1020' y='662' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Reject; ROLLBACK</text>
+<text x='1020' y='676' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">to savepoint</text>
+<circle cx='1180' cy='665' r='17' fill='#fff' stroke='#b91c1c' stroke-width='4'/>
+<text x='1180' y='697' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Payment rejected,</text>
+<text x='1180' y='709' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">retry</text>
+<rect x='1145' y='530' width='170' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='1230' y='550' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Complete session; create</text>
+<text x='1230' y='564' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">payment; occupied_spaces -1;</text>
+<text x='1230' y='578' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">write audit row</text>
+<text x='1230' y='603' text-anchor='middle' font-size='10.5' font-style='italic' fill='#b45309' font-family="Segoe UI, Arial, sans-serif">CREATE payment, UPDATE session+lot</text>
+<rect x='1175' y='280' width='110' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='1230' y='307' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Release gate</text>
+<text x='1230' y='321' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif"></text>
+<circle cx='1230' cy='120' r='17' fill='#fff' stroke='#b91c1c' stroke-width='4'/>
+<text x='1230' y='96' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Vehicle exits</text>
+<path d='M97,120 L140,120' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M200,150 L200,280' fill='none' stroke='#334155' stroke-width='1.6' stroke-dasharray='6 4' marker-end='url(#ar)'/>
+<path d='M200,340 L200,560 L290,560' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M430,560 L494,560' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M546,560 L625,560' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<text x='568' y='552' font-size='11' font-weight='700' fill='#1d4ed8' font-family="Segoe UI, Arial, sans-serif">Yes</text>
+<path d='M520,534 L520,340' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<text x='528' y='450' font-size='11' font-weight='700' fill='#1d4ed8' font-family="Segoe UI, Arial, sans-serif">No</text>
+<path d='M590,310 L673,310' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M775,560 L810,560 L810,410 L860,410 L860,340' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M860,280 L860,150' fill='none' stroke='#334155' stroke-width='1.6' stroke-dasharray='6 4' marker-end='url(#ar)'/>
+<path d='M920,120 L1020,120 L1020,280' fill='none' stroke='#334155' stroke-width='1.6' stroke-dasharray='6 4' marker-end='url(#ar)'/>
+<path d='M1020,340 L1020,534' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M1046,560 L1145,560' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<text x='1064' y='552' font-size='11' font-weight='700' fill='#1d4ed8' font-family="Segoe UI, Arial, sans-serif">Yes</text>
+<path d='M1020,586 L1020,635' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<text x='1028' y='612' font-size='11' font-weight='700' fill='#1d4ed8' font-family="Segoe UI, Arial, sans-serif">No</text>
+<path d='M1085,665 L1163,665' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M1230,530 L1230,340' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M1230,280 L1230,137' fill='none' stroke='#334155' stroke-width='1.6' stroke-dasharray='6 4' marker-end='url(#ar)'/>
+<circle cx='80' cy='650' r='17' fill='#fff' stroke='#15803d' stroke-width='1.8'/>
+<circle cx='80' cy='650' r='10' fill='none' stroke='#15803d' stroke-width='1.2'/><path d='M80,644 L80,650 L85,653' fill='none' stroke='#15803d' stroke-width='1.2'/>
+<text x='80' y='682' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Hourly</text>
+<text x='80' y='694' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">scheduler job</text>
+<rect x='160' y='620' width='140' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='230' y='640' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Find lots above</text>
+<text x='230' y='654' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">threshold and</text>
+<text x='230' y='668' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">long-stay sessions</text>
+<text x='230' y='693' text-anchor='middle' font-size='10.5' font-style='italic' fill='#b45309' font-family="Segoe UI, Arial, sans-serif">READ lots, sessions</text>
+<rect x='335' y='620' width='130' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='400' y='640' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Create alerts</text>
+<text x='400' y='654' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">(BULK COLLECT /</text>
+<text x='400' y='668' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">FORALL)</text>
+<text x='400' y='693' text-anchor='middle' font-size='10.5' font-style='italic' fill='#b45309' font-family="Segoe UI, Arial, sans-serif">CREATE alerts</text>
+<rect x='320' y='750' width='160' height='60' rx='8' fill='#fff' stroke='#334155' stroke-width='1.6'/>
+<text x='400' y='777' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Review alerts,</text>
+<text x='400' y='791' text-anchor='middle' font-size='11.5' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">revenue and occupancy</text>
+<text x='400' y='823' text-anchor='middle' font-size='10.5' font-style='italic' fill='#b45309' font-family="Segoe UI, Arial, sans-serif">READ alerts, vw_daily_revenue</text>
+<circle cx='600' cy='780' r='17' fill='#fff' stroke='#b91c1c' stroke-width='4'/>
+<text x='600' y='812' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">Staffing / tariff</text>
+<text x='600' y='824' text-anchor='middle' font-size='11' fill='#0f172a' font-family="Segoe UI, Arial, sans-serif">decision made</text>
+<path d='M97,650 L160,650' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M300,650 L335,650' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<path d='M400,680 L400,750' fill='none' stroke='#334155' stroke-width='1.6' stroke-dasharray='6 4' marker-end='url(#ar)'/>
+<path d='M480,780 L583,780' fill='none' stroke='#334155' stroke-width='1.6' marker-end='url(#ar)'/>
+<text x='20' y='892' font-size='10.5' fill='#64748b' font-family="Segoe UI, Arial, sans-serif">Solid arrows = sequence flow; dashed = message flow between lanes; italic orange = data access (CREATE / READ / UPDATE).</text>
+</svg>
