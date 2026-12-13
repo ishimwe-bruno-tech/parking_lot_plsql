@@ -42,6 +42,7 @@ GRANT SELECT ON vw_gate_sessions TO park_api_role;
 GRANT SELECT ON vw_session_history TO park_api_role;
 GRANT SELECT ON vw_alert_list TO park_api_role;
 GRANT SELECT ON vw_attendant_list TO park_api_role;
+GRANT SELECT ON vw_audit_list TO park_api_role;
 GRANT SELECT ON vw_vehicle_types TO park_api_role;
 
 -- Private synonyms so the app can use unqualified names. No table privileges.
@@ -50,7 +51,7 @@ BEGIN
               'PKG_PARKING', 'PRC_ADD_LOT', 'FN_RESTRICTION_REASON', 'FN_AVAILABLE_SPACES',
               'VW_DAILY_REVENUE', 'VW_PARKING_ACTIVITY', 'VW_ACTIVE_SESSIONS',
               'VW_LOT_STATUS', 'VW_GATE_SESSIONS', 'VW_SESSION_HISTORY',
-              'VW_ALERT_LIST', 'VW_ATTENDANT_LIST', 'VW_VEHICLE_TYPES'))) LOOP
+              'VW_ALERT_LIST', 'VW_ATTENDANT_LIST', 'VW_VEHICLE_TYPES', 'VW_AUDIT_LIST'))) LOOP
     EXECUTE IMMEDIATE 'CREATE OR REPLACE SYNONYM park_api.' || r.n
       || ' FOR ' || SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA') || '.' || r.n;
   END LOOP;

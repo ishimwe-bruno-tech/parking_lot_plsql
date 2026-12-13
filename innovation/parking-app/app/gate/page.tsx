@@ -56,6 +56,10 @@ export default function GatePage() {
       .catch((err: Error) => setExitResult({ kind: "error", text: err.message }));
   }, []);
 
+  useEffect(() => {
+    findSessions("");
+  }, [findSessions]);
+
   const submitEntry = async (event: FormEvent): Promise<void> => {
     event.preventDefault();
     setEntryResult(null);
@@ -250,6 +254,11 @@ export default function GatePage() {
           >
             Register exit
           </Button>
+          {selectedId === null ? (
+            <p className="text-xs text-muted-foreground">
+              Select an active session above to enable Register exit.
+            </p>
+          ) : null}
 
           {exitResult ? <Notice kind={exitResult.kind}>{exitResult.text}</Notice> : null}
         </section>

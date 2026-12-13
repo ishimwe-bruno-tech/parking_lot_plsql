@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,6 +7,7 @@ import {
   Bell,
   Car,
   LayoutDashboard,
+  ScrollText,
   SquareParking,
   type LucideIcon,
 } from "lucide-react";
@@ -24,6 +25,7 @@ const navData: NavItem[] = [
   { title: "Sessions", url: "/sessions", icon: Car },
   { title: "Lots", url: "/lots", icon: SquareParking },
   { title: "Alerts", url: "/alerts", icon: Bell },
+  { title: "Audit log", url: "/audit", icon: ScrollText },
 ];
 
 export const NavElements = () => {
@@ -56,3 +58,4 @@ export const NavElements = () => {
     </div>
   );
 };
+

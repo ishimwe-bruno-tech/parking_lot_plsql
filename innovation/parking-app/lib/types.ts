@@ -126,3 +126,13 @@ export interface SessionHistoryRow {
   fee: number | null;
   status: string;
 }
+
+export interface AuditRow {
+  logId: number;
+  tableName: string;
+  operation: string;
+  changedBy: string;
+  changedAt: string;
+  result: string;
+  details: string | null;
+}

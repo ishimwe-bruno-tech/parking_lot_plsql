@@ -41,3 +41,7 @@ Complete these counts from the raw file before cleaning:
 ## Status
 
 The raw file is not yet stored in this repository; the fields above are completed from the file when it is added to `data/raw/`.
+
+## Synthetic companion dataset
+
+A synthetic parking dataset (600 rows; plates SYN-, lots and attendants named SYNTHETIC) is published at <https://www.kaggle.com/datasets/ishimwebruno/parking-lot>. It is demonstration data, not the City of Austin source, and is kept separate from data/raw/.

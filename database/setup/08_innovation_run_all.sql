@@ -15,7 +15,7 @@ SELECT object_name, object_type, status
 FROM user_objects
 WHERE object_name IN ('FN_RESTRICTION_REASON', 'PRC_ADD_LOT', 'VW_LOT_STATUS',
                       'VW_GATE_SESSIONS', 'VW_SESSION_HISTORY', 'VW_ALERT_LIST',
-                      'VW_ATTENDANT_LIST', 'VW_VEHICLE_TYPES')
+                      'VW_ATTENDANT_LIST', 'VW_VEHICLE_TYPES', 'VW_AUDIT_LIST')
 ORDER BY object_type, object_name;
 
 SELECT name, type, line, position, text

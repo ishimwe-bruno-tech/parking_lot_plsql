@@ -42,6 +42,11 @@ FROM alerts al
 LEFT JOIN parking_lots pl ON pl.lot_id = al.lot_id
 WITH READ ONLY;
 
+CREATE OR REPLACE VIEW vw_audit_list AS
+SELECT log_id, table_name, operation, changed_by, changed_at, result, details
+FROM audit_log
+WITH READ ONLY;
+
 CREATE OR REPLACE VIEW vw_attendant_list AS
 SELECT attendant_id, full_name
 FROM attendants
@@ -56,5 +61,5 @@ WITH READ ONLY;
 
 SELECT view_name FROM user_views
 WHERE view_name IN ('VW_LOT_STATUS', 'VW_GATE_SESSIONS', 'VW_SESSION_HISTORY',
-                    'VW_ALERT_LIST', 'VW_ATTENDANT_LIST', 'VW_VEHICLE_TYPES')
+                    'VW_ALERT_LIST', 'VW_ATTENDANT_LIST', 'VW_VEHICLE_TYPES', 'VW_AUDIT_LIST')
 ORDER BY view_name;

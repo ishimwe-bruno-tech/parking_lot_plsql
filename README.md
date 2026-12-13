@@ -18,9 +18,9 @@ The project models parking lots, vehicles, tariff rates, attendants, parking ses
 
 ## Data source
 
-The source dataset is the City of Austin **Parking Lot Entrances and Exits** dataset: <https://data.austintexas.gov/d/ij6a-fwpi>. Its details (format, licence, record count, file size, collection date and quality counts) are recorded in [dataset_card.md](data/dataset_card.md), and the unmodified download belongs in `data/raw/`.
+The source dataset is the City of Austin **Parking Lot Entrances and Exits** dataset: <https://data.austintexas.gov/d/ij6a-fwpi>. Its details (format, licence, record count, file size, collection date and quality counts) are recorded in [dataset_card.md](data/dataset_card.md), and the dataset file used by the project is `data/raw/dataset.csv`.
 
-For demonstrations and tests the project also includes clearly marked synthetic data: [database/dml/90_synthetic_demo_data.sql](database/dml/90_synthetic_demo_data.sql) and [data/synthetic/synthetic_parking_sessions.csv](data/synthetic/synthetic_parking_sessions.csv). Synthetic rows use `SYN-` plates and `SYNTHETIC` names and are not source data.
+For demonstrations and tests the project also includes clearly marked synthetic data: [database/dml/90_synthetic_demo_data.sql](database/dml/90_synthetic_demo_data.sql) and [data/raw/dataset.csv](data/raw/dataset.csv). `data/raw/dataset.csv` is synthetic: every row has `synthetic = Y`, plates start with `SYN-` and lot and attendant names start with `SYNTHETIC`. It is not the City of Austin file. A synthetic parking dataset is also published on Kaggle: <https://www.kaggle.com/datasets/ishimwebruno/parking-lot> (CSV, 600 rows, MIT licence).
 
 ## Phase I - Business Process Modeling
 
